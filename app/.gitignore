@@ -1,0 +1,5 @@
+node_modules
+dist
+# embedding model files for the Node scripts (downloaded from Hugging Face, too large for git)
+models
+*.tsbuildinfo
