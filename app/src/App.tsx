@@ -20,6 +20,7 @@ type Judge =
   | { state: 'done'; result: JudgeResult; input: JudgeInput; notes: string[] }
   | { state: 'error'; judgeError: string; input: JudgeInput; notes: string[] }
 
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
 const DEFAULT_QUESTION = 'What did Deleuze inherit from Bergson, and where did he break away from him?'
 
 function load(key: string): string {
@@ -62,7 +63,7 @@ export default function App() {
   const [settings, setSettings] = useState<Settings>({
     baseUrl: load('rag.baseUrl'),
     apiKey: '',
-    model: load('rag.model'),
+    model: load('rag.model') || DEFAULT_MODEL,
   })
   const [conn, setConn] = useState<Conn>({ state: 'idle' })
   const [question, setQuestion] = useState(DEFAULT_QUESTION)

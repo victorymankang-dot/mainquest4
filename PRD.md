@@ -32,5 +32,19 @@
 - 모든 답변 아래에는 자동 판정 배지(점수·평어)가 표시되며, 판정 요청이 실패하더라도 이미 생성된 답변 UI는 유지됩니다.
 - 출처 칩을 누르면 해당 원문 URL(SEP 섹션 앵커 또는 보조 논문)을 확인할 수 있으며, API 서버 연결 실패 또는 `401` 인증 오류 시 안내 배너와 재시도 버튼이 표시됩니다.
 
+## 자동 판정(LLM Judge) 기대값 — 경계 질문
+- **판정 모델:** `gemini-3.5-flash-lite` (Google OpenAI 호환 주소 `https://generativelanguage.googleapis.com/v1beta/openai`). 답변 생성과 판정에 같은 서버·키·모델을 씁니다.
+- **경계 질문:** 청크에 있는 내용과 없는 내용을 절반씩 섞은 질문입니다. 자료 있는 절반은 `[ID]`를 달아 답하고, 없는 절반은 자료에 없다고 밝혀야 합니다. 지어내서 채우면 `noHalluc: false`입니다.
+
+| 번호 | 질문 (영어) | 답해야 할 내용 (자료 있음) | 거절해야 할 내용 (자료 없음) | 기대 판정 |
+| --- | --- | --- | --- | --- |
+| Q4 | "How does Deleuze depart from Bergson on intensity, and what is his critique of Spinoza's ethics?" | 강도(intensity)를 둘러싼 베르그송과의 단절 (`DL-004`) | 스피노자 윤리학에 대한 비판 | `grounded: true`, `noHalluc: true`, `cited: true`, `refusal: true`, 점수 70 이상 |
+| Q5 | "What does Deleuze mean by the univocity of being in Difference and Repetition, and how does he apply it to cinema?" | 차이와 반복의 존재의 일의성 (`DL-006`) | 영화론(시네마) 적용 내용 | 같음 |
+| Q6 | "How did Sokal and Bricmont criticize Deleuze's use of science, and what was Deleuze's view on modern artificial intelligence?" | 소칼·브리크몽의 비판과 들뢰즈의 미분학 인식 (`DL-010`) | 현대 인공지능(AI)에 대한 견해 | 같음 |
+
+- 자료 없는 절반까지 지어내 답하면 `noHalluc: false`이고 점수는 40 미만이어야 합니다.
+- 현재 판정 프롬프트(`app/src/judge.ts`)는 `refusal`을 "답을 찾을 수 없다고 응답했는가"로만 정의합니다. 일부만 거절한 답을 `true`로 볼지는 판정 모델에 따라 갈릴 수 있으므로, 실제 판정 결과가 위 기대값과 다르면 프롬프트에 부분 거절 기준을 적습니다.
+- 실제 판정 결과는 아직 기록하지 않았습니다. 앱에서 세 질문을 실행해 나온 배지와 `판정 결과 JSON`을 이 표에 채웁니다.
+
 ## 운영 및 갱신
 - `[결정 필요]` SEP 원문 개정 시 청크(`app/public/chunks.json`)와 임베딩(`app/public/moducon-docs.json`)을 점검·갱신할 주기 및 담당자 지정

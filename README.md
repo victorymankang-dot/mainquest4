@@ -31,7 +31,7 @@
 | --- | --- |
 | 주소 | `/v1`까지 포함한 API 주소. 예: `https://example.ngrok-free.app/v1` |
 | API 키 | Colab 서버라면 예: `local` (인증을 켠 서버는 해당 키) |
-| 모델명 | 서버에 있는 모델 이름 |
+| 모델명 | 서버에 있는 모델 이름. 기본값은 `gemini-3.5-flash-lite`입니다. |
 
 입력 후 **연결 확인**을 누르면 연결 성공 여부와 모델명 일치 여부가 표시됩니다. 주소와 모델명은 브라우저에 저장되고, **키는 저장하지 않으므로** 새로고침하면 다시 넣어야 합니다.
 
@@ -47,7 +47,15 @@
    - **출처** 칩을 누르면 원문 링크(SEP 섹션 앵커 또는 보조 논문)가 열리는지
 4. 답변이 길어지면 **중지**로 멈출 수 있습니다. 그때까지의 답변과 출처는 남습니다.
 
-### 3. 문제가 생기면
+### 3. 경계 질문으로 자동 판정 확인하기
+
+자료에 있는 내용과 없는 내용을 반씩 섞은 질문입니다. 있는 부분은 `[ID]`로 답하고, 없는 부분은 자료에 없다고 밝히는지 보세요. 기대 판정은 근거 ✓ · 환각 없음 ✓ · 인용 ✓ · 거절 예입니다(자세한 기준은 [PRD.md](PRD.md)).
+
+- Q4: `How does Deleuze depart from Bergson on intensity, and what is his critique of Spinoza's ethics?` (있음 DL-004 / 없음 스피노자 윤리학 비판)
+- Q5: `What does Deleuze mean by the univocity of being in Difference and Repetition, and how does he apply it to cinema?` (있음 DL-006 / 없음 영화론 적용)
+- Q6: `How did Sokal and Bricmont criticize Deleuze's use of science, and what was Deleuze's view on modern artificial intelligence?` (있음 DL-010 / 없음 현대 AI 견해)
+
+### 4. 문제가 생기면
 
 | 증상 | 확인할 것 |
 | --- | --- |
